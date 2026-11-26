@@ -699,3 +699,9 @@ In "active/passive", "yes/no", "passive/reported" style exercises the pattern sh
 
 ## Speaking slides inside grammar review decks (added 2026-11-19)
 Purple "🎤 Speaking" slides (module `spBuild`: scenario tabs → situation → task → language chips → 🌀 Twist + 👁 Sample answer) are placed between practice slides, never between an explanation and its own practice. Each uses a business situation, forces the target structure (passive / reported speech / both), and ends with an open "Your own…" tab so the student is free. Sample answers use the target grammar correctly.
+
+## Business-HR — every lesson has AI practice AND regular homework (added 2026-11-26)
+Audit rule for every Business-HR lesson (including review decks):
+1. One **AI Tutor Drill** slide right after the grammar / key-language practice (indigo "🤖 Part 4b · AI Tutor Drill"): a copy-prompt that makes the AI give 8 exercises ONE at a time (mixed types: choose, gap, rewrite, find the mistake), never reveal the answer first, explain simply, and end with a score, the student's 3 most common mistakes and 3 sentences to review. The prompt is built from THIS lesson's grammar and vocabulary. Students loved this format (Lesson 3b p.6).
+2. The final three slides are the numbered colour-coded homework slides: HW1 regular practice (checkable exercise), HW2 writing, HW3 AI role-play. Never a lesson with only AI homework, and never a lesson with no homework.
+3. Whenever slides are inserted, update SLIDE_LABELS/TOTAL_SLIDES/dots and add a one-time notes-migration IIFE.
