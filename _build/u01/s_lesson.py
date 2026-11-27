@@ -45,7 +45,7 @@ slide('s-lead', 'Warm-Up – Registration Desk', '''<div class="slide" id="s-lea
         <label for="bd-role">Job title</label><input id="bd-role" maxlength="34" autocomplete="off" oninput="bdUpdate()">
         <label for="bd-company">Company</label><input id="bd-company" maxlength="34" autocomplete="off" oninput="bdUpdate()">
         <label for="bd-ask">Ask me about&hellip;</label><input id="bd-ask" maxlength="44" autocomplete="off" oninput="bdUpdate()">
-        <p class="bd-tip"><b>Ask me about&hellip;</b> is a topic you would be happy to talk about with a new contact: your work, a project, your city, a hobby or a goal.<br>For example: <i>my team's new project</i> &middot; <i>working in logistics</i> &middot; <i>learning English for meetings</i> &middot; <i>cycling in Brasília</i></p>
+        <p class="bd-tip"><b>Ask me about&hellip;</b> is a topic you would be happy to talk about with a new contact: your work, a project, your city, a hobby or a goal.<br>For example: <i>my team's new project</i> &middot; <i>working in logistics</i> &middot; <i>learning English for meetings</i> &middot; <i>cycling in Chicago</i></p>
       </div>
       <div class="badge" id="bd-live">
         <div class="bd-event">MERIDIAN BUSINESS SUMMIT</div>
