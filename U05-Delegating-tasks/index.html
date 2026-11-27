@@ -905,7 +905,7 @@ mark.vb{background:#FFE48A;color:#1C2B3A;padding:0 5px;border-radius:5px;font-we
   <div class="slide-main"><div class="content">
     <h2>Roll the dice</h2>
     <p class="instruction">Roll the dice.<br>Answer the question you get.</p>
-    <div class="dice-game" id="s-sp1-dg" data-items="[{&quot;p&quot;: &quot;What do you have to do every day at work?&quot;, &quot;e&quot;: &quot;I have to answer emails and attend a short team meeting.&quot;}, {&quot;p&quot;: &quot;What must you never forget at work?&quot;, &quot;e&quot;: &quot;I must never forget to save my files.&quot;}, {&quot;p&quot;: &quot;What do you not have to do at work, but some people do?&quot;, &quot;e&quot;: &quot;I don't have to wear a suit, but some people do.&quot;}, {&quot;p&quot;: &quot;What must you not do in your workplace? Why?&quot;, &quot;e&quot;: &quot;We must not smoke in the building. It is dangerous.&quot;}, {&quot;p&quot;: &quot;What do you need to do this week?&quot;, &quot;e&quot;: &quot;I need to finish a report by Friday.&quot;}, {&quot;p&quot;: &quot;Ask me what I have to do tomorrow.&quot;, &quot;e&quot;: &quot;What do you have to do tomorrow?&quot;}]">
+    <div class="dice-game" id="s-sp1-dg" data-items="[{&quot;p&quot;: &quot;What do you have to do every day at work?&quot;, &quot;e&quot;: &quot;I have to answer emails and attend a short team meeting.&quot;}, {&quot;p&quot;: &quot;What must you never forget at work?&quot;, &quot;e&quot;: &quot;I must never forget to save my files.&quot;}, {&quot;p&quot;: &quot;What do you not have to do at work, but some people do?&quot;, &quot;e&quot;: &quot;I don&#x27;t have to wear a suit, but some people do.&quot;}, {&quot;p&quot;: &quot;What must you not do in your workplace? Why?&quot;, &quot;e&quot;: &quot;We must not smoke in the building. It is dangerous.&quot;}, {&quot;p&quot;: &quot;What do you need to do this week?&quot;, &quot;e&quot;: &quot;I need to finish a report by Friday.&quot;}, {&quot;p&quot;: &quot;Tell me what you have to do tomorrow.&quot;, &quot;e&quot;: &quot;I have to finish a report by Friday, and I need to call two clients.&quot;}]">
   <div class="dice-left"><div class="die" id="s-sp1-die">&#127922;</div>
     <button class="btn-deal" onclick="diceRoll('s-sp1')">Roll the dice</button>
     <div class="dchips"><span class="dchip" data-n="1">1</span><span class="dchip" data-n="2">2</span><span class="dchip" data-n="3">3</span><span class="dchip" data-n="4">4</span><span class="dchip" data-n="5">5</span><span class="dchip" data-n="6">6</span></div></div>
@@ -1766,7 +1766,7 @@ function wheelSpin(sid) {
   var svg = g.querySelector('.wheel-svg'), card = document.getElementById(sid + '-card');
   var done = JSON.parse(g.dataset.done || '[]'); if (done.length >= n) done = [];
   var left = []; for (var q = 0; q < n; q++) if (done.indexOf(q) < 0) left.push(q);
-  var pick = left[Math.floor(Math.random() * left.length)], mode = Math.random() < 0.5 ? 'ask' : 'tell';
+  var pick = left[Math.floor(Math.random() * left.length)], mode = 'tell';
   done.push(pick); g.dataset.done = JSON.stringify(done);
   var hist = document.getElementById(sid + '-hist');
   if (done.length === 1) hist.innerHTML = '';
@@ -1905,18 +1905,18 @@ document.addEventListener('input', function(e){ if (e.target && e.target.dataset
 
 var DEAL_LABEL = 'Delegation card';
 var DEAL = [
-  {head:'Monday briefing', title:'The report', lines:['You are the team leader. Your teacher is an analyst.'], goal:'Delegate a sales report. Say the deadline and ask politely.'},
-  {head:'Before a trip', title:'Cover for me', lines:['You are going on vacation next week. Your teacher is a colleague.'], goal:'Ask your teacher to look after one project and explain what must not be forgotten.'},
-  {head:'Front desk', title:'New rules', lines:['You manage the office. Your teacher is a new receptionist.'], goal:'Explain what visitors must do and what staff must not do.'},
-  {head:'Busy afternoon', title:'No need to stay', lines:['Your teacher offers to stay late, but the deadline is next week.'], goal:'Say it is not necessary. Use don\'t have to.'},
-  {head:'Product launch', title:'The presentation', lines:['Your teacher is preparing a presentation for the launch.'], goal:'Say what they have to finish before 5pm and what is prohibited.'},
-  {head:'Team meeting', title:'Fair shares', lines:['Your team is overloaded. You are the manager.'], goal:'Delegate three tasks politely to your teacher, with a deadline for each.'},
-  {head:'Phone call', title:'A polite request', lines:['Your teacher is a supplier.'], goal:'Ask them politely to send an invoice today and to call you tomorrow.'},
-  {head:'New starter', title:'First day rules', lines:['Your teacher starts today.'], goal:'Explain the rules: what they have to do and what they must not do.'},
-  {head:'Factory visit', title:'Safety area', lines:['Your teacher is visiting your factory.'], goal:'Explain which areas visitors must not enter and what they have to wear.'},
-  {head:'Quarter end', title:'Sales target', lines:['Your teacher is a sales manager.'], goal:'Explain what the company has got to do this year to reach its target.'},
-  {head:'Assistant', title:'Little favours', lines:['Your teacher is your assistant.'], goal:'Ask politely for a copy, a letter to be posted and a meeting to be booked.'},
-  {head:'Training', title:'Sign up', lines:['A training course starts next week.'], goal:'Tell your teacher what they need to do to join the course.'}
+  {"head": "Monday briefing", "title": "The report", "lines": ["Think about a report your team needs this week."], "goal": "Say who has to do it, the deadline and how you would ask politely."},
+  {"head": "Before a trip", "title": "Cover for me", "lines": ["Think about the next time you go on vacation."], "goal": "Say which project needs looking after and what must not be forgotten."},
+  {"head": "Front desk", "title": "New rules", "lines": ["Think about the rules in your office."], "goal": "Say what visitors must do and what staff must not do."},
+  {"head": "Busy afternoon", "title": "No need to stay", "lines": ["Think about a task that is not urgent."], "goal": "Say what you do not have to do this week, and why."},
+  {"head": "Product launch", "title": "The presentation", "lines": ["Think about a deadline you have coming up."], "goal": "Say what has to be finished before 5pm and what is prohibited."},
+  {"head": "Team meeting", "title": "Fair shares", "lines": ["Think about a time your team was overloaded."], "goal": "Say which three tasks you would delegate and the deadline for each."},
+  {"head": "Phone call", "title": "A polite request", "lines": ["Think about a supplier or a client you work with."], "goal": "Say how you would politely ask them to send an invoice today and to call you tomorrow."},
+  {"head": "New starter", "title": "First day rules", "lines": ["Think about your company."], "goal": "Say what a new employee has to do and must not do on the first day."},
+  {"head": "Factory visit", "title": "Safety area", "lines": ["Think about the safety rules at your workplace."], "goal": "Say which areas visitors must not enter and what they have to wear."},
+  {"head": "Quarter end", "title": "Sales target", "lines": ["Think about your company's goals."], "goal": "Say what the company has got to do this year to reach its target."},
+  {"head": "Office life", "title": "Little favours", "lines": ["Think about small tasks you would like help with."], "goal": "Say how you would politely ask for a copy, a letter to be posted and a meeting to be booked."},
+  {"head": "Training", "title": "Sign up", "lines": ["A training course starts next week."], "goal": "Say what you need to do to join a course at your company."}
 ];
 
 </script>

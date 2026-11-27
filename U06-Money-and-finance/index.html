@@ -1580,7 +1580,7 @@ function wheelSpin(sid) {
   var svg = g.querySelector('.wheel-svg'), card = document.getElementById(sid + '-card');
   var done = JSON.parse(g.dataset.done || '[]'); if (done.length >= n) done = [];
   var left = []; for (var q = 0; q < n; q++) if (done.indexOf(q) < 0) left.push(q);
-  var pick = left[Math.floor(Math.random() * left.length)], mode = Math.random() < 0.5 ? 'ask' : 'tell';
+  var pick = left[Math.floor(Math.random() * left.length)], mode = 'tell';
   done.push(pick); g.dataset.done = JSON.stringify(done);
   var hist = document.getElementById(sid + '-hist');
   if (done.length === 1) hist.innerHTML = '';
@@ -1712,18 +1712,18 @@ document.addEventListener('input', function(e){ if (e.target && e.target.dataset
 
 var DEAL_LABEL = 'Finance card';
 var DEAL = [
-  {head:'Monthly meeting', title:'Sales are down', lines:['You are the sales manager. Your teacher is the CEO.'], goal:'Explain that sales figures dropped and say what you will do about it.'},
-  {head:'Board room', title:'A good year', lines:['You are the finance director. Your teacher is a shareholder.'], goal:'Explain why the profit margin is good this year.'},
-  {head:'Bank meeting', title:'The overdraft', lines:['Your company has an overdraft. Your teacher is the bank manager.'], goal:'Explain the cash flow problem and ask for more time.'},
-  {head:'Strategy meeting', title:'Beat the competition', lines:['A competitor is cheaper than you. Your teacher is your boss.'], goal:'Suggest how to undercut your competitors without making a loss.'},
-  {head:'Budget review', title:'The new project', lines:['You are planning a project. Your teacher approves the budget.'], goal:'Explain the budget, the expenditure and when you will break even.'},
-  {head:'Press interview', title:'Economic downturn', lines:['Your teacher is a journalist.'], goal:'Explain how the economic downturn affected your business.'},
-  {head:'Investor call', title:'The exchange rate', lines:['Your teacher is a foreign investor.'], goal:'Explain how changes in the exchange rate affect your prices.'},
-  {head:'Accounts office', title:'Up to date?', lines:['Your teacher is a new accountant.'], goal:'Explain how the accounts work and what the regular overheads are.'},
-  {head:'Quarter results', title:'Peak and drop', lines:['Sales peaked in June but have dropped since.'], goal:'Explain what happened to your teacher and why.'},
-  {head:'Market update', title:'An upturn', lines:['The market is recovering.'], goal:'Tell your teacher about the upturn and what it means for the company.'},
-  {head:'Crisis meeting', title:'Out of business?', lines:['The company is in debt. Your teacher is a worried employee.'], goal:'Explain the situation honestly and say what you must do to avoid going out of business.'},
-  {head:'Sale', title:'Selling at cost', lines:['You want to attract customers.'], goal:'Explain to your teacher why you are selling some products at cost.'}
+  {"head": "Monthly meeting", "title": "Sales figures", "lines": ["Think about your company's sales this year."], "goal": "Explain whether sales have dropped or grown and what you would do about it."},
+  {"head": "Board room", "title": "Profit margin", "lines": ["Think about your company's profit margin."], "goal": "Explain why the margin is good or bad this year."},
+  {"head": "Bank visit", "title": "The overdraft", "lines": ["Imagine your company has an overdraft."], "goal": "Explain the cash flow problem and what you would do about it."},
+  {"head": "Strategy meeting", "title": "Beat the competition", "lines": ["Imagine a competitor is cheaper than you."], "goal": "Suggest how to undercut your competitors without making a loss."},
+  {"head": "Budget review", "title": "The new project", "lines": ["You are planning a project."], "goal": "Explain the budget, the expenditure and when you will break even."},
+  {"head": "News story", "title": "Economic downturn", "lines": ["Think about a downturn that affected your industry."], "goal": "Explain how it affected your business."},
+  {"head": "Investor call", "title": "The exchange rate", "lines": ["Think about the prices your company charges."], "goal": "Explain how changes in the exchange rate affect your prices."},
+  {"head": "Accounts office", "title": "Up to date?", "lines": ["Think about how the accounts work in your company."], "goal": "Explain how they work and what the regular overheads are."},
+  {"head": "Quarter results", "title": "Peak and drop", "lines": ["Sales peaked in June but have dropped since."], "goal": "Explain what happened and why."},
+  {"head": "Market update", "title": "An upturn", "lines": ["The market is recovering."], "goal": "Say what the upturn means for the company."},
+  {"head": "Crisis meeting", "title": "Out of business?", "lines": ["Imagine the company is in debt."], "goal": "Explain the situation honestly and say what must be done to avoid going out of business."},
+  {"head": "Sale", "title": "Selling at cost", "lines": ["You want to attract customers."], "goal": "Explain why you are selling some products at cost."}
 ];
 
 </script>

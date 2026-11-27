@@ -1839,7 +1839,7 @@ function wheelSpin(sid) {
   var svg = g.querySelector('.wheel-svg'), card = document.getElementById(sid + '-card');
   var done = JSON.parse(g.dataset.done || '[]'); if (done.length >= n) done = [];
   var left = []; for (var q = 0; q < n; q++) if (done.indexOf(q) < 0) left.push(q);
-  var pick = left[Math.floor(Math.random() * left.length)], mode = Math.random() < 0.5 ? 'ask' : 'tell';
+  var pick = left[Math.floor(Math.random() * left.length)], mode = 'tell';
   done.push(pick); g.dataset.done = JSON.stringify(done);
   var hist = document.getElementById(sid + '-hist');
   if (done.length === 1) hist.innerHTML = '';
@@ -1965,42 +1965,18 @@ function bdUpdate(){
 
 /* ===================== FREER PRACTICE: DELEGATE CARDS ===================== */
 var DEAL = [
-  {head:'Coffee break', title:'A face you think you know',
-   lines:['You are Marta, a finance manager.', 'You see Daniel from HTB Engineering. You think you met him in Lisbon last year.'],
-   goal:'Start the conversation. Then find out what he usually does and what he is working on at the moment.'},
-  {head:'Registration desk', title:'A stranger in the queue',
-   lines:['You are Priya from the design team.', 'Your teacher is a delegate you have never met.'],
-   goal:'Introduce yourself. Find out what they are doing at the conference this week.'},
-  {head:'First day at the office', title:'Someone you have heard about',
-   lines:['Your manager, Carl, has told you a lot about Eric from the UK office.', 'Your teacher is Eric.'],
-   goal:'Greet him and show that you have heard about him. Ask what he is working on at the moment.'},
-  {head:'Corridor', title:'Two people who do not know each other',
-   lines:['You know both Hayao (visiting from the Japanese office) and Tony (your new director of marketing).', 'Your teacher plays both of them.'],
-   goal:'Introduce them to each other.'},
-  {head:'Welcome reception', title:'A polite introduction',
-   lines:['You know Victoria from Finance and Faisal, a new client.', 'You are not sure they have met. Your teacher plays both of them.'],
-   goal:'Introduce them to each other, then respond politely when they greet you.'},
-  {head:'Workshop', title:'The seat next to you',
-   lines:['You are Jun from Sales.', 'Your teacher is Lena, a delegate sitting next to you.'],
-   goal:'Introduce yourself. Ask if she is enjoying the workshop, and what she usually does at conferences.'},
-  {head:'Client visit', title:'A client you have only emailed',
-   lines:['You are Sofia, a project manager.', 'Your teacher is Mr. Brandt. You have exchanged emails, but never met.'],
-   goal:'Meet him in person for the first time. Show that you have heard about him.'},
-  {head:'Networking event', title:'A shy start',
-   lines:['You are Omar, a young engineer. You feel a little shy.', 'Your teacher is a stranger standing alone.'],
-   goal:'Start a conversation. Ask about their job and what they are doing at the moment.'},
-  {head:'Lobby', title:'Have we met?',
-   lines:['You think you met your teacher (Ms. Costa, from Marketing) at a conference in Dubai.'],
-   goal:'Check whether you have met. Then say what you do.'},
-  {head:'Team lunch', title:'A new colleague',
-   lines:['Ana joins your team today. You want her to meet your teammate Ben.', 'Your teacher plays both Ana and Ben.'],
-   goal:'Introduce them to each other. Make them feel welcome.'},
-  {head:'Airport shuttle', title:'Going to the same place',
-   lines:['You are sitting next to a stranger. You are both going to the same conference.', 'Your teacher is the stranger.'],
-   goal:'Introduce yourself. Ask what they are doing at the conference.'},
-  {head:'Conference dinner', title:'An old colleague',
-   lines:['You are at dinner with your teacher, an old colleague you have not seen for years.'],
-   goal:'Greet them. Ask what they are doing now, and what they usually do these days.'}
+  {"head": "Coffee break", "title": "Your work right now", "lines": ["Think about your real job and this month."], "goal": "Say what you usually do and what you are working on at the moment."},
+  {"head": "Registration desk", "title": "Your name and company", "lines": ["You have just arrived at a conference."], "goal": "Introduce yourself in full: your name, your company and your role."},
+  {"head": "Welcome reception", "title": "Your colleagues", "lines": ["Think about the people you work with every day."], "goal": "Introduce two of them: who they are and what they do."},
+  {"head": "Corridor", "title": "Your manager", "lines": ["Think about the person you report to."], "goal": "Introduce your manager: their name, their role and what your department does."},
+  {"head": "Workshop", "title": "Your week", "lines": ["Think about a normal week at work."], "goal": "Say what you usually do, and what is different this week."},
+  {"head": "Client visit", "title": "A client you know well", "lines": ["Think about a client or a supplier you work with."], "goal": "Say who they are, what they do and what you are doing together at the moment."},
+  {"head": "Networking event", "title": "Your company", "lines": ["Think about the company you work for."], "goal": "Describe it in three sentences: what it does, where it is and how big it is."},
+  {"head": "Lobby", "title": "Your day", "lines": ["Think about a typical working day."], "goal": "Say what you do, step by step, and what you usually do after work."},
+  {"head": "Team lunch", "title": "A new teammate", "lines": ["Someone new joined your team recently."], "goal": "Say who they are, what they do and what they are working on at the moment."},
+  {"head": "Airport shuttle", "title": "Your week away", "lines": ["You are traveling for work this week."], "goal": "Say where you are, why you are there and what you are doing every day."},
+  {"head": "Conference dinner", "title": "An old colleague", "lines": ["Think about someone you used to work with."], "goal": "Say what they do now and what you usually do these days."},
+  {"head": "Career talk", "title": "Your goals", "lines": ["Think about the next few months."], "goal": "Say what you are learning or working on at the moment and why it matters to you."}
 ];
 var dealCount = 0;
 function dealNext(){

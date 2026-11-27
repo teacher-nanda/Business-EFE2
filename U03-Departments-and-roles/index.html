@@ -1645,7 +1645,7 @@ function wheelSpin(sid) {
   var svg = g.querySelector('.wheel-svg'), card = document.getElementById(sid + '-card');
   var done = JSON.parse(g.dataset.done || '[]'); if (done.length >= n) done = [];
   var left = []; for (var q = 0; q < n; q++) if (done.indexOf(q) < 0) left.push(q);
-  var pick = left[Math.floor(Math.random() * left.length)], mode = Math.random() < 0.5 ? 'ask' : 'tell';
+  var pick = left[Math.floor(Math.random() * left.length)], mode = 'tell';
   done.push(pick); g.dataset.done = JSON.stringify(done);
   var hist = document.getElementById(sid + '-hist');
   if (done.length === 1) hist.innerHTML = '';
@@ -1784,18 +1784,18 @@ document.addEventListener('input', function(e){ if (e.target && e.target.dataset
 
 var DEAL_LABEL = 'Org chart card';
 var DEAL = [
-  {head:'Induction day', title:'Your first morning', lines:['Your teacher is a new employee.', 'You are the office manager.'], goal:'Explain which departments there are and who is responsible for what.'},
-  {head:'Office tour', title:'Where do I go?', lines:['Your teacher has problems with a laptop, a contract and the coffee machine.'], goal:'Tell your teacher which department to contact for each problem.'},
-  {head:'Team lunch', title:'Tell me about your job', lines:['Your teacher is a colleague from another company.'], goal:'Say who you work for, what area you work in and what your role is.'},
-  {head:'Networking event', title:'What do you do?', lines:['You meet your teacher, who works as an employee in a company you do not know.'], goal:'Ask what department they work in and what they are in charge of.'},
-  {head:'Company visit', title:'A visitor asks', lines:['A visitor wants to speak to the person responsible for office maintenance.'], goal:'Explain who looks after it and which department they work in.'},
-  {head:'Reorganization', title:'New chart', lines:['The company is changing its structure. Your teacher is the new CEO.'], goal:'Describe which department you are in charge of and what it deals with.'},
-  {head:'Job interview', title:'Describe your role', lines:['Your teacher is an interviewer from HR.'], goal:'Describe your current role using three of the phrases from this unit.'},
-  {head:'Video call', title:'Who is who?', lines:['Your teacher is a new colleague abroad.'], goal:'Explain who the manager, the CFO and the assistant are in your company.'},
-  {head:'Coffee break', title:'Different departments', lines:['You work in Marketing. Your teacher works in Finance.'], goal:'Explain what your departments deal with and how you work together.'},
-  {head:'Onboarding', title:'The new assistant', lines:['Your teacher is your new assistant.'], goal:'Explain who looks after what in the office and who they should ask.'},
-  {head:'Client meeting', title:'Who should I speak to?', lines:['A client has a question about a contract and an invoice.'], goal:'Tell the client which departments are responsible and who to contact.'},
-  {head:'Company party', title:'A small world', lines:['Your teacher works for the same company, in a different department.'], goal:'Ask what they do and what their department is responsible for.'}
+  {"head": "Induction day", "title": "Your departments", "lines": ["Think about your company."], "goal": "Say which departments there are and what each one is responsible for."},
+  {"head": "Office tour", "title": "Who does what?", "lines": ["Think about problems at work: a laptop, a contract and the coffee machine."], "goal": "Say which department deals with each problem."},
+  {"head": "Team lunch", "title": "About your job", "lines": ["Think about your job."], "goal": "Say who you work for, what area you work in and what your role is."},
+  {"head": "Networking event", "title": "Your department", "lines": ["Think about your own team."], "goal": "Say what department you work in and what you are in charge of."},
+  {"head": "Company visit", "title": "Office maintenance", "lines": ["Think about who looks after your office building."], "goal": "Say who is responsible for it and which department they work in."},
+  {"head": "Reorganization", "title": "New chart", "lines": ["Imagine your company changes its structure."], "goal": "Describe which department you would be in charge of and what it would deal with."},
+  {"head": "Job interview", "title": "Describe your role", "lines": ["Think about your current role."], "goal": "Describe it using three of the phrases from this unit."},
+  {"head": "Video call", "title": "Who is who?", "lines": ["Think about the key people in your company."], "goal": "Say who the manager, the CFO and the assistant are, or who has similar roles."},
+  {"head": "Coffee break", "title": "Different departments", "lines": ["Think about another department you work with."], "goal": "Say what it deals with and how you work together."},
+  {"head": "Onboarding", "title": "Who looks after what?", "lines": ["Think about your office."], "goal": "Say who looks after what, and who a new employee should go to."},
+  {"head": "Back office", "title": "Contracts and invoices", "lines": ["Think about how contracts and invoices work in your company."], "goal": "Say which departments are responsible and who looks after each."},
+  {"head": "Company party", "title": "A small world", "lines": ["Think about a colleague from another department."], "goal": "Say what they do and what their department is responsible for."}
 ];
 
 </script>

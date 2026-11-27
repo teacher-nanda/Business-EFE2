@@ -912,7 +912,7 @@ mark.vb{background:#FFE48A;color:#1C2B3A;padding:0 5px;border-radius:5px;font-we
   <div class="slide-main"><div class="content">
     <h2>Then-and-now bingo</h2>
     <p class="instruction">Draw a number and answer the question.<br>Try to get three in a row.</p>
-    <div class="bingo-game" id="s-sp1-bg" data-items="[{&quot;p&quot;: &quot;What did you use to do in your first job that you do not do now?&quot;, &quot;e&quot;: &quot;I used to make copies all day. Now I manage projects.&quot;}, {&quot;p&quot;: &quot;What was difficult to get used to when you started your current job?&quot;, &quot;e&quot;: &quot;It took a while to get used to the early mornings.&quot;}, {&quot;p&quot;: &quot;What are you used to now that was new to you before?&quot;, &quot;e&quot;: &quot;I am used to working from home now.&quot;}, {&quot;p&quot;: &quot;Where did you use to live?&quot;, &quot;e&quot;: &quot;I used to live in a small town near the coast.&quot;}, {&quot;p&quot;: &quot;What did you use to do on weekends when you were a child?&quot;, &quot;e&quot;: &quot;I used to play football every Saturday.&quot;}, {&quot;p&quot;: &quot;What is hard to get used to in a new country?&quot;, &quot;e&quot;: &quot;The food and the weather are hard to get used to.&quot;}, {&quot;p&quot;: &quot;How long did it take you to get used to your commute?&quot;, &quot;e&quot;: &quot;It took me about a month to get used to the commute.&quot;}, {&quot;p&quot;: &quot;What did your company use to do that it does not do now?&quot;, &quot;e&quot;: &quot;We used to print every report. Now everything is digital.&quot;}, {&quot;p&quot;: &quot;Ask a colleague what they used to do in their old job.&quot;, &quot;e&quot;: &quot;What did you use to do in your old job?&quot;}]">
+    <div class="bingo-game" id="s-sp1-bg" data-items="[{&quot;p&quot;: &quot;What did you use to do in your first job that you do not do now?&quot;, &quot;e&quot;: &quot;I used to make copies all day. Now I manage projects.&quot;}, {&quot;p&quot;: &quot;What was difficult to get used to when you started your current job?&quot;, &quot;e&quot;: &quot;It took a while to get used to the early mornings.&quot;}, {&quot;p&quot;: &quot;What are you used to now that was new to you before?&quot;, &quot;e&quot;: &quot;I am used to working from home now.&quot;}, {&quot;p&quot;: &quot;Where did you use to live?&quot;, &quot;e&quot;: &quot;I used to live in a small town near the coast.&quot;}, {&quot;p&quot;: &quot;What did you use to do on weekends when you were a child?&quot;, &quot;e&quot;: &quot;I used to play football every Saturday.&quot;}, {&quot;p&quot;: &quot;What is hard to get used to in a new country?&quot;, &quot;e&quot;: &quot;The food and the weather are hard to get used to.&quot;}, {&quot;p&quot;: &quot;How long did it take you to get used to your commute?&quot;, &quot;e&quot;: &quot;It took me about a month to get used to the commute.&quot;}, {&quot;p&quot;: &quot;What did your company use to do that it does not do now?&quot;, &quot;e&quot;: &quot;We used to print every report. Now everything is digital.&quot;}, {&quot;p&quot;: &quot;Tell me what you used to do in your old job.&quot;, &quot;e&quot;: &quot;I used to travel every week, and I used to write all the reports myself.&quot;}]">
   <div class="bingo-board"><div class="bcell" data-i="0">1</div><div class="bcell" data-i="1">2</div><div class="bcell" data-i="2">3</div><div class="bcell" data-i="3">4</div><div class="bcell" data-i="4">5</div><div class="bcell" data-i="5">6</div><div class="bcell" data-i="6">7</div><div class="bcell" data-i="7">8</div><div class="bcell" data-i="8">9</div></div>
   <div class="bingo-side">
     <button class="btn-deal" id="s-sp1-draw" onclick="bingoDraw('s-sp1')">Draw a number</button>
@@ -1735,7 +1735,7 @@ function wheelSpin(sid) {
   var svg = g.querySelector('.wheel-svg'), card = document.getElementById(sid + '-card');
   var done = JSON.parse(g.dataset.done || '[]'); if (done.length >= n) done = [];
   var left = []; for (var q = 0; q < n; q++) if (done.indexOf(q) < 0) left.push(q);
-  var pick = left[Math.floor(Math.random() * left.length)], mode = Math.random() < 0.5 ? 'ask' : 'tell';
+  var pick = left[Math.floor(Math.random() * left.length)], mode = 'tell';
   done.push(pick); g.dataset.done = JSON.stringify(done);
   var hist = document.getElementById(sid + '-hist');
   if (done.length === 1) hist.innerHTML = '';
@@ -1874,18 +1874,18 @@ document.addEventListener('input', function(e){ if (e.target && e.target.dataset
 
 var DEAL_LABEL = 'Small talk card';
 var DEAL = [
-  {head:'Elevator', title:'Monday morning', lines:['You are in the elevator with your teacher, a colleague from another floor.'], goal:'Make small talk. Ask about the weekend and the weather.'},
-  {head:'Coffee machine', title:'The new commute', lines:['Your teacher has just started a new job and a long commute.'], goal:'Ask how they are getting used to it. Say what you used to do.'},
-  {head:'Team lunch', title:'Hobbies', lines:['You are having lunch with your teacher, a new teammate.'], goal:'Find out about their hobbies. Say what you used to do in your free time.'},
-  {head:'Conference break', title:'Films and books', lines:['You meet your teacher, a delegate you do not know.'], goal:'Talk about a film or a book you both know. Avoid politics, religion and money.'},
-  {head:'Office kitchen', title:'The old office', lines:['Your company moved to a new building last month.'], goal:'Talk with your teacher about what you used to have in the old office and what you are getting used to now.'},
-  {head:'Elevator', title:'Bad weather', lines:['It is raining heavily. Your teacher is a client arriving for a meeting.'], goal:'Make small talk about the weather and the journey.'},
-  {head:'Welcome drinks', title:'A new city', lines:['Your teacher has just moved to your city.'], goal:'Ask what they are not used to yet. Say what you think is different from their home town.'},
-  {head:'Video call', title:'Working from home', lines:['Your teacher works from home and you work in the office.'], goal:'Talk about how your working lives changed. Say what you are used to now.'},
-  {head:'Break room', title:'Early starts', lines:['Your company changed its working hours.'], goal:'Tell your teacher what time you used to start and how you feel about it now.'},
-  {head:'Reception', title:'Waiting for a meeting', lines:['You and your teacher are waiting for the same meeting.'], goal:'Make small talk. Ask what they used to do before this job.'},
-  {head:'Train station', title:'Same journey', lines:['You often take the same train as your teacher.'], goal:'Talk about the journey and how long you have been used to it.'},
-  {head:'Leaving party', title:'Years at the company', lines:['Your teacher is leaving after ten years.'], goal:'Ask what they used to do here and what they are looking forward to.'}
+  {"head": "Elevator", "title": "Monday morning", "lines": ["Think about your last weekend and this week."], "goal": "Make small talk about yourself: your weekend and the weather."},
+  {"head": "Coffee machine", "title": "Your commute", "lines": ["Think about your journey to work."], "goal": "Say how long it takes, whether you are used to it, and what you used to do before."},
+  {"head": "Team lunch", "title": "Hobbies", "lines": ["Think about your free time."], "goal": "Talk about your hobbies. Say what you used to do in your free time."},
+  {"head": "Conference break", "title": "Films and books", "lines": ["Think about the last film or book you enjoyed."], "goal": "Talk about it. Choose safe small talk topics: avoid politics, religion and money."},
+  {"head": "Office kitchen", "title": "The old office", "lines": ["Think about the last time your company or your workplace changed."], "goal": "Say what you used to have and what you are getting used to now."},
+  {"head": "Reception", "title": "Bad weather", "lines": ["It is raining heavily."], "goal": "Make small talk about the weather and your journey today."},
+  {"head": "Welcome drinks", "title": "A new city", "lines": ["Think about a city you have lived in or visited."], "goal": "Say what you were not used to at first and what is different from your home town."},
+  {"head": "Video call", "title": "Your working life", "lines": ["Think about how your working life has changed."], "goal": "Say what you used to do and what you are used to now."},
+  {"head": "Break room", "title": "Early starts", "lines": ["Think about your working hours."], "goal": "Say what time you used to start and how you feel about it now."},
+  {"head": "Waiting room", "title": "Before this job", "lines": ["Think about your career."], "goal": "Say what you used to do before this job."},
+  {"head": "Train station", "title": "Same journey", "lines": ["Think about the journey you make most often."], "goal": "Talk about it and how long you have been used to it."},
+  {"head": "Leaving party", "title": "Years at the company", "lines": ["Think about your time at your company."], "goal": "Say what you used to do there and what you are looking forward to."}
 ];
 
 </script>
