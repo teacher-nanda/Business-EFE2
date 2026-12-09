@@ -13,12 +13,21 @@ BANNER = {'leadin': '🎯 Warm-Up', 'vocab': '📚 Vocabulary', 'speaking': '�
 EXTRA_CSS = r'''
   /* ===== extra components for Business Topics / Meetings lessons ===== */
   .split-read { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; margin-top:6px; }
-  .split-read > .sr-col { max-height:min(60vh,520px); overflow-y:auto; padding-right:6px; }
+  .split-read > .sr-col { max-height:calc(100vh - 380px); overflow-y:auto; padding-right:6px; }
   .split-read .article-box { margin-bottom:0; padding:18px 22px; }
   .split-read .article-box p { line-height:1.65; margin-bottom:10px; }
   .split-read .article-box h3 { font-size:1.45rem; }
   .src-line { font-size:1.05rem; color:var(--muted); margin:10px 0 0; line-height:1.65; }
   .src-line a { color:var(--teal); font-weight:700; text-decoration:none; border-bottom:1px solid var(--teal); }
+
+  /* classify column header colors (c-a..c-c come from the shell) */
+  .classify-col.c-d{border-color:#2F6F8A !important;background:#EAF3F7 !important;} .classify-col.c-d h4{background:#2F6F8A;}
+  .classify-col.c-e{border-color:#8A5A2B !important;background:#F8F0E6 !important;} .classify-col.c-e h4{background:#8A5A2B;}
+  .classify-col.c-f{border-color:#B23A6B !important;background:#FBEDF3 !important;} .classify-col.c-f h4{background:#B23A6B;}
+  .classify-bank.grid{gap:8px !important;} .classify-bank.grid .classify-chip{padding:8px 14px !important;}
+  .classify-col{min-height:84px !important;}
+  .split-read{grid-template-columns:1.2fr 1fr !important;}
+  .split-read .ex-row{margin-bottom:2px; line-height:1.35;} .split-read .circ-opt{padding-top:1px !important; padding-bottom:1px !important;}
   .ex-solo { max-width:calc(50% - 10px); margin-bottom:14px; }
   .strat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:6px; }
   .strat-card { background:#fff; border:1.5px solid var(--line); border-top:5px solid var(--teal); border-radius:14px; padding:16px 18px; cursor:pointer; line-height:1.65; }
@@ -175,7 +184,7 @@ def classify_slide(sid, kind, h2, instr, chips, cols, ncols_bank=4, ncols_cols=2
     """chips: [(text, target)]; cols: [(key, label_html)]; given: {key:[texts]} pre-placed non-interactive"""
     given = given or {}
     ch = ''.join('<button class="classify-chip" data-ans="%s" onclick="classifyPick(this)">%s</button>' % (t, x) for x, t in chips)
-    co = ''.join('<div class="classify-col" data-target="%s" onclick="classifyTarget(this)"><h4>%s</h4>%s</div>' % (k, l, ''.join('<span class="given">%s</span>' % g for g in given.get(k, []))) for k, l in cols)
+    co = ''.join('<div class="classify-col c-%s" data-target="%s" onclick="classifyTarget(this)"><h4>%s</h4>%s</div>' % ('abcdef'[i % 6], k, l, ''.join('<span class="given">%s</span>' % g for g in given.get(k, []))) for i, (k, l) in enumerate(cols))
     body = '''<div id="%s-bank" class="classify-bank grid" style="margin-bottom:16px;grid-template-columns:repeat(%d,minmax(0,1fr));">%s</div>
     <div id="%s-cols" style="display:grid;grid-template-columns:repeat(%d,minmax(0,1fr));gap:14px;">%s</div>
     <div class="btn-row"><button class="btn-check" onclick="checkClassifySlide('%s')">Check Answers</button><button class="btn-reset" onclick="resetClassifySlide('%s')">Reset</button></div>%s''' % (sid, ncols_bank, ch, sid, ncols_cols, co, sid, sid, post)
